@@ -1,0 +1,247 @@
+﻿table_name,module,short_description,field_count,key_field_count,fk_relationship_count
+ADRC,BASIS,Addresses (Business Address Services),98,4,51
+ADRP,BASIS,Persons (Business Address Services),43,4,23
+AGR_USERS,BASIS,Assignment of roles to users,11,5,5
+DD01L,BASIS,Domains,29,3,3
+DD02L,BASIS,SAP Tables,32,3,0
+DD03L,BASIS,Table Fields,30,5,9
+DD04L,BASIS,Data elements,38,3,7
+DD07L,BASIS,R/3 DD: values for the domains,7,4,3
+E070,BASIS,Change & Transport System: Header of Requests/Tasks,9,1,1
+E071,BASIS,Change & Transport System: Object Entries of Requests/Tasks,10,2,1
+NRIV,BASIS,Number Range Intervals,9,5,2
+STXH,BASIS,STXD SAPscript text file header,31,5,1
+STXL,BASIS,STXD SAPscript text file lines,9,7,0
+T000,BASIS,Clients,17,1,3
+T001,BASIS,Company Codes,79,2,48
+T001B,BASIS,Permitted Posting Periods,19,5,3
+T001K,BASIS,Valuation area,23,2,9
+T001L,BASIS,Storage Locations,22,3,17
+T001W,BASIS,Plants/Branches,62,2,56
+T005,BASIS,Countries,65,2,28
+T005T,BASIS,Country Names,8,3,4
+T005U,BASIS,Taxes: Region Key: Texts,5,4,7
+T006,BASIS,Units of Measurement,23,2,7
+T006A,BASIS,Assign Internal to Language-Dependent Unit,7,3,4
+T007A,BASIS,Tax Keys,25,3,24
+T007S,BASIS,Tax Code Names,5,4,4
+T008,BASIS,Blocking Reasons for Automatic Payment Transcations,5,2,1
+T009,BASIS,Fiscal Year Variants,6,2,1
+T009B,BASIS,Fiscal year variant periods,7,5,3
+T012,BASIS,House Banks,11,3,9
+T012K,BASIS,House Bank Accounts,23,4,38
+T023,BASIS,Material Groups,15,2,20
+T023T,BASIS,Material Group Descriptions,5,3,4
+T024,BASIS,Purchasing Groups,9,2,2
+T134,BASIS,Material Types,36,2,12
+T134T,BASIS,Material Type Descriptions,4,3,4
+T179,BASIS,Materials: Product Hierarchies,3,2,1
+T880,BASIS,Global Company Data (for KONS Ledger),21,2,7
+TADIR,BASIS,Directory of Repository Objects,22,3,1
+TCURC,BASIS,Currency Codes,6,2,0
+TCURR,BASIS,Exchange Rates,8,5,7
+TCURT,BASIS,Currency Code Names,5,3,4
+TCURX,BASIS,Decimal Places in Currencies,2,1,0
+TFDIR,BASIS,Function Module,10,1,0
+TSTC,BASIS,SAP Transaction Codes,6,1,0
+TSTCT,BASIS,Transaction Code Texts,3,2,2
+TVARVC,BASIS,Table of Variant Variables (Client-Specific),9,4,0
+USR01,BASIS,User master record (runtime data),18,2,1
+USR02,BASIS,Logon Data (Kernel-Side Use),44,2,6
+USR04,BASIS,User master authorizations,7,2,0
+USR21,BASIS,User Name/Address Key Assignment,12,2,10
+AUFK,CO,Order master data,123,2,126
+CEPC,CO,Profit Center Master Data Table,48,4,40
+CEPCT,CO,Texts for Profit Center Master Data,8,5,10
+COBK,CO,CO Object: Document Header,42,3,17
+COBRA,CO,Settlement Rule for Order Settlement,25,2,19
+COBRB,CO,Distribution Rules Settlement Rule Order Settlement,59,4,42
+COEP,CO,CO Object: Line Items (by Period),83,4,70
+COKA,CO,CO Object: Control Data for Cost Elements,8,5,8
+COKL,CO,CO Object: Control Data for Activity Types,55,5,46
+COSL,CO,CO Object: Activity Type Totals,90,8,10
+COSP,CO,CO Object: Cost Totals for External Postings,151,14,19
+COSS,CO,CO Object: Cost Totals for Internal Postings,167,14,19
+CRCO,CO,Assignment of Work Center to Cost Center,20,6,16
+CSKB,CO,Cost Elements (Data Dependent on Controlling Area),19,4,16
+CSKS,CO,Cost Center Master Data,73,4,70
+CSKT,CO,Cost Center Texts,8,5,8
+CSKU,CO,Cost Element Texts,7,4,6
+CSLA,CO,Activity master,24,4,10
+CSLT,CO,Activity type texts,8,5,8
+CSSK,CO,Cost center /cost element,16,6,8
+KEKO,CO,Product Costing - Header Data,137,8,47
+KEPH,CO,Product Costing: Cost Components for Cost of Goods Mfd,54,14,0
+TKA01,CO,Controlling Areas,46,2,37
+ANEA,FI,Asset Line Items for Proportional Values,27,9,22
+ANEK,FI,Document Header Asset Posting,51,6,35
+ANEP,FI,Asset Line Items,24,9,30
+ANKA,FI,Asset classes: general data,58,2,44
+ANKT,FI,Asset classes: Description,8,3,3
+ANLA,FI,Asset Master Record Segment,136,4,55
+ANLB,FI,Depreciation terms,49,6,35
+ANLC,FI,Asset Value Fields,77,8,15
+BKPF,FI,Accounting Document Header,115,4,32
+BNKA,FI,Bank master record,21,3,6
+BSAD,FI,Accounting: Secondary Index for Customers (Cleared Items),182,11,23
+BSAK,FI,Accounting: Secondary Index for Vendors (Cleared Items),184,11,24
+BSAS,FI,Accounting: Secondary Index for G/L Accounts (Cleared Items),85,9,2
+BSEC,FI,One-Time Account Data Document Segment,43,5,20
+BSEG,FI,Accounting Document Segment,371,5,203
+BSET,FI,Tax Data Document Segment,38,5,16
+BSID,FI,Accounting: Secondary Index for Customers,182,11,77
+BSIK,FI,Accounting: Secondary Index for Vendors,184,11,78
+BSIS,FI,Accounting: Secondary Index for G/L Accounts,85,9,26
+FAGLFLEXA,FI,General Ledger: Actual Line Items,47,6,59
+FAGLFLEXT,FI,General Ledger: Totals,123,13,52
+GLT0,FI,G/L account master record transaction figures,63,11,14
+KNA1,FI,General Data in Customer Master,195,2,146
+KNB1,FI,Customer Master (Company Code),78,3,70
+KNB4,FI,Customer Payment History,116,3,5
+KNBK,FI,Customer Master (Bank Details),14,5,5
+KNC1,FI,Customer master (transaction figures),59,4,6
+KNC3,FI,Customer master (special G/L transaction figures),8,5,5
+KNVP,FI,Customer Master Partner Functions,14,7,15
+LFA1,FI,Vendor Master (General Section),142,2,81
+LFB1,FI,Vendor Master (Company Code),81,3,59
+LFBK,FI,Vendor Master (Bank Details),14,5,5
+LFC1,FI,Vendor master (transaction figures),55,4,6
+LFC3,FI,Vendor master (special G/L transaction figures),8,5,5
+LFM1,FI,Vendor master record purchasing organization data,59,3,53
+PAYR,FI,Payment Medium File,63,6,35
+REGUH,FI,Settlement data from payment program,176,9,54
+REGUP,FI,Processed items from payment program,191,13,65
+SKA1,FI,G/L Account Master (Chart of Accounts),18,3,16
+SKAT,FI,G/L Account Master Record (Chart of Accounts: Description),7,4,7
+SKB1,FI,G/L account master (company code),42,3,43
+T003,FI,Document Types,38,2,11
+T030,FI,Standard Accounts Table,8,6,11
+T042Z,FI,Payment Methods for Automatic Payment,35,3,11
+T074,FI,Special G/L Accounts,8,5,14
+T074T,FI,Special G/L Indicator Names,6,4,5
+TBSL,FI,Posting Key,10,2,1
+TTXD,FI,Description of Tax Jurisdiction Code Structure,12,2,1
+PA0000,HR,HR Master Record: Infotype 0000 (Actions),28,8,23
+PA0001,HR,HR Master Record: Infotype 0001 (Org. Assignment),52,8,55
+PA0002,HR,HR Master Record: Infotype 0002 (Personal Data),69,8,38
+PA0006,HR,HR Master Record: Infotype 0006 (Addresses),63,8,33
+PA0008,HR,HR Master Record: Infotype 0008 (Basic Pay),284,8,306
+PA0009,HR,HR Master Record: Infotype 0009 (Bank Details),59,8,21
+PA0014,HR,HR Master Record: Infotype 0014 (Recur. Payments/Deds.),37,8,20
+PA0041,HR,HR Master Record: Infotype 0041 (Date Specifications),47,8,30
+PA0105,HR,HR Master Record: Infotype 0105 (Communications),26,8,9
+T001P,HR,Personnel Area/Subarea,23,3,18
+T500P,HR,Personnel Areas,15,2,17
+T503,HR,Employee Group/Subgroup,16,3,9
+T512T,HR,Wage Type Texts,6,4,7
+T512W,HR,Wage Type Valuation,32,4,14
+T527X,HR,Organizational Units,7,4,2
+EBAN,MM,Purchase Requisition,167,3,101
+EINA,MM,Purchasing Info Record: General Data,38,2,27
+EINE,MM,Purchasing Info Record: Purchasing Organization Data,76,5,58
+EKAB,MM,Release Documentation,20,5,21
+EKBE,MM,History per Purchasing Document,90,8,30
+EKET,MM,Scheduling Agreement Schedule Lines,73,4,11
+EKKN,MM,Account Assignment in Purchasing Document,68,4,64
+EKKO,MM,Purchasing Document Header,152,2,85
+EKPO,MM,Purchasing Document Item,360,3,216
+EKPV,MM,Shipping Data For Stock Transfer of Purchasing Document Item,28,3,31
+EORD,MM,Purchasing Source List,26,4,19
+MAKT,MM,Material Descriptions,5,3,4
+MARA,MM,General Material Data,232,2,176
+MARC,MM,Plant Data for Material,229,3,191
+MARD,MM,Storage Location Data for Material,50,4,14
+MARM,MM,Units of Measure for Material,30,3,18
+MBEW,MM,Material Valuation,124,4,42
+MBEWH,MM,Material Valuation: History,15,6,2
+MCHA,MM,Batches,36,4,33
+MCHB,MM,Batch Stocks,37,5,16
+MDKP,MM,Header Data for MRP Document,97,5,41
+MDTB,MM,MRP Table,60,3,15
+MKOL,MM,Special Stocks from Vendor,36,7,18
+MKPF,MM,Header: Material Document,35,3,6
+MLGN,MM,Material Data for Each Warehouse Number,26,3,42
+MLGT,MM,Material Data for Each Storage Type,12,4,17
+MOFF,MM,Outstanding Material Master Records,14,12,26
+MSEG,MM,Document Segment: Material,296,4,185
+MSKA,MM,Sales Order Stock,32,8,21
+MSLB,MM,Special Stocks with Vendor,26,6,14
+MSPR,MM,Project Stock,31,7,18
+MVER,MM,Material Consumption,58,6,6
+MVKE,MM,Sales Data for Material,68,4,62
+RESB,MM,Reservation/dependent requirements,196,4,111
+T156,MM,Movement Type,44,2,15
+T157E,MM,Text Table: Reason for Movement,5,4,7
+T161,MM,Purchasing Document Types,46,3,18
+T161T,MM,Texts for Purchasing Document Types,5,4,5
+EQUI,PM,Equipment master data,90,2,45
+EQUZ,PM,Equipment time segment,46,4,25
+IFLOT,PM,Functional Location (Table),59,2,38
+IFLOTX,PM,Functional Location: Short Texts,7,3,4
+IHPA,PM,Plant Maintenance: Partners,16,4,8
+ILOA,PM,PM Object Location and Account Assignment,48,2,60
+ITOB,PM,Generated Table for View,199,135,133
+QMEL,PM,Quality Notification,149,2,141
+QMFE,PM,Quality notification - items,57,3,57
+VIQMEL,PM,Generated Table for View,235,2,226
+VIQMFE,PM,Generierte Tabelle zu einem View,57,3,57
+AFKO,PP,Order Header Data PP Orders,165,2,69
+AFPO,PP,Order item,95,3,59
+AFRU,PP,Order Confirmations,144,3,76
+AFVC,PP,Operation within an order,184,3,154
+AFVV,PP,DB structure of the quantities/dates/values in the operation,182,3,60
+CRHD,PP,Work Center Header,128,3,146
+CRTX,PP,Text for the Work Center or Production Resource/Tool,8,4,5
+JCDS,PP,Change Documents for System/User Statuses (Table JEST),11,4,5
+JEST,PP,Individual Object Status,5,3,3
+MAPL,PP,Assignment of Task Lists to Materials,25,8,22
+MAST,PP,Material to BOM Link,13,6,7
+PLAF,PP,Planned Order,122,2,62
+PLKO,PP,Task list - header,78,5,47
+PLPO,PP,Task list - operation/activity,225,5,190
+STAS,PP,BOMs - Item Selection,21,6,3
+STKO,PP,BOM Header,34,5,12
+STPO,PP,BOM item,125,5,55
+PRHI,PS,"Work Breakdown Structure, Edges (Hierarchy Pointer)",7,2,13
+PROJ,PS,Project definition,95,2,113
+PRPS,PS,WBS (Work Breakdown Structure) Element Master Data,116,2,142
+QALS,QM,Inspection lot record,238,2,187
+QAMR,QM,Characteristic results during inspection processing,85,4,19
+QASE,QM,Results table for the sample unit,55,5,24
+QAVE,QM,Inspection processing: Usage decision,25,4,26
+QMAT,QM,Inspection type - material parameters,34,4,13
+QPCT,QM,Code texts,11,6,12
+QPGR,QM,Inspection catalog code groups,10,3,3
+KNVV,SD,Customer Master Sales Data,97,5,88
+KONA,SD,Agreements,65,2,67
+KONP,SD,Conditions (Item),77,3,38
+KONV,SD,Conditions (Transaction Data),89,5,28
+LIKP,SD,SD Document: Delivery Header Data,210,2,153
+LIPS,SD,SD document: Delivery: Item data,377,3,246
+TVAK,SD,Sales Document Types,168,2,153
+TVAP,SD,Sales Document: Item Categories,68,2,49
+TVFKT,SD,Billing: Document Types: Texts,4,3,3
+TVKO,SD,Organizational Unit: Sales Organizations,28,2,28
+TVKOT,SD,Organizational Unit: Sales Organizations: Texts,4,3,3
+TVTW,SD,Organizational Unit: Distribution Channels,2,2,0
+TVTWT,SD,Organizational Unit: Distribution Channels: Texts,4,3,3
+VBAK,SD,Sales Document: Header Data,247,2,171
+VBAP,SD,Sales Document: Item Data,354,3,251
+VBEP,SD,Sales Document: Schedule Line Data,61,4,43
+VBFA,SD,Sales Document Flow,43,6,26
+VBKD,SD,Sales Document: Business Data,107,3,94
+VBPA,SD,Sales Document: Partner,25,4,22
+VBRK,SD,Billing Document: Header Data,137,2,98
+VBRP,SD,Billing Document: Item Data,322,3,252
+VBUK,SD,Sales Document: Header Status and Administrative Data,86,2,1
+VBUP,SD,Sales Document: Item Status,53,3,3
+VBUV,SD,Sales Document: Incompletion Log,10,8,16
+VTFA,SD,Shipment Document Flow,16,8,11
+LAGP,WM,Storage bins,47,4,24
+LEIN,WM,Storage unit header records,32,2,20
+LQUA,WM,Quants,57,3,26
+LTAK,WM,WM transfer order header,65,3,22
+LTAP,WM,Transfer order item,171,4,57
+T300,WM,WM Warehouse Numbers,3,2,2
+T331,WM,Storage Type Control,60,3,26
+T333,WM,WM Movement Types,40,3,41

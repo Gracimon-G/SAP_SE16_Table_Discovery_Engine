@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP SE16 Table Discovery Engine (ECC) — User Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-sidebar: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-sidebar: #94a3b8;
+      --text-sidebar-active: #ffffff;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-fg: #f8fafc;
+      --badge-bg: #dbeafe;
+      --badge-fg: #1e40af;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Table of Contents */
+    .sidebar {
+      width: 280px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .toc-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      margin: 18px 0 8px 0;
+      font-weight: 700;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li {
+      margin-bottom: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      color: var(--text-sidebar);
+      text-decoration: none;
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--text-sidebar-active);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .toc-list a.active {
+      color: #ffffff;
+      background: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      margin-left: 280px;
+      flex: 1;
+      padding: 40px 48px;
+      max-width: 1100px;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+      padding: 32px 36px;
+      border-radius: 12px;
+      margin-bottom: 36px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-banner p {
+      color: #94a3b8;
+      font-size: 15px;
+      max-width: 750px;
+    }
+
+    section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 20px 0 10px 0;
+    }
+
+    p {
+      color: #334155;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 14px;
+      color: #334155;
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Vertical Full-Width Feature Cards */
+    .vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .feature-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .feature-card .examples {
+      font-size: 13.5px;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    /* Module Chips Pill */
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px 0;
+    }
+
+    .chip {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* ========================================================= */
+    /* High-Fidelity Desktop App Mockup (Mirrors app_ui.py)       */
+    /* ========================================================= */
+    .app-window {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.4);
+      color: #F8FAFC;
+      margin: 20px 0 28px 0;
+      overflow: hidden;
+    }
+
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: #0F172A;
+      border-bottom: 1px solid #1E293B;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-badge {
+      background: #3B82F6;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .app-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .app-subtitle-text {
+      font-size: 12px;
+      color: #06B6D4;
+      font-style: italic;
+    }
+
+    .app-search-section {
+      padding: 12px 20px;
+      background: #0F172A;
+    }
+
+    .app-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    .app-search-input {
+      flex: 1;
+      min-width: 260px;
+      color: #94A3B8;
+      font-size: 13px;
+    }
+
+    .app-btn-search {
+      background: #3B82F6;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .app-btn-clear {
+      background: #334155;
+      color: #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Split Pane Workspace */
+    .app-workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      border-top: 1px solid #334155;
+      background: #0F172A;
+      min-height: 380px;
+    }
+
+    /* Left Pane: Matching Tables */
+    .app-left-pane {
+      background: #0F172A;
+      border-right: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-pane-title {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #06B6D4;
+      background: #111827;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .app-table-list {
+      list-style: none;
+    }
+
+    .app-table-item {
+      display: grid;
+      grid-template-columns: 70px 45px 1fr;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      color: #F8FAFC;
+    }
+
+    .app-table-item.header {
+      background: #111827;
+      font-weight: 700;
+      color: #94A3B8;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: default;
+    }
+
+    .app-table-item.selected {
+      background: #1E3A8A;
+      font-weight: 700;
+      border-left: 3px solid #3B82F6;
+    }
+
+    .app-table-item:not(.header):not(.selected):hover {
+      background: #1E293B;
+    }
+
+    /* Right Pane: Inspector & Tabs */
+    .app-right-pane {
+      background: #1E293B;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-inspector-header {
+      padding: 14px 18px 10px 18px;
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+    }
+
+    .app-inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .app-table-badge {
+      background: #3B82F6;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .app-table-desc {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .app-meta-pills {
+      font-size: 11.5px;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .app-meta-pills span {
+      color: #38BDF8;
+    }
+
+    /* Tab Bar */
+    .app-tab-nav {
+      display: flex;
+      background: #111827;
+      border-bottom: 1px solid #334155;
+    }
+
+    .app-tab-btn {
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94A3B8;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .app-tab-btn.active {
+      color: #FFFFFF;
+      background: #1E293B;
+      border-bottom: 2px solid #3B82F6;
+    }
+
+    .app-tab-btn:hover:not(.active) {
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Tab Content Area */
+    .app-tab-panel {
+      padding: 14px 18px;
+      flex: 1;
+      display: none;
+    }
+
+    .app-tab-panel.active {
+      display: block;
+    }
+
+    /* In-Tab Filter Box */
+    .app-field-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    .app-field-filter-input {
+      color: #64748B;
+      font-size: 12px;
+      flex: 1;
+    }
+
+    /* Schema Table Mockup */
+    .app-schema-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #1E293B;
+    }
+
+    .app-schema-table th {
+      background: #111827;
+      color: #94A3B8;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-bottom: 1px solid #334155;
+      text-transform: uppercase;
+      font-size: 10.5px;
+    }
+
+    .app-schema-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #E2E8F0;
+    }
+
+    .app-key-icon {
+      color: #F59E0B;
+      font-weight: 800;
+    }
+
+    /* Helpers Tab Action Buttons Grid */
+    .app-helpers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .app-action-btn {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .app-action-btn:hover {
+      background: #2563EB;
+      border-color: #3B82F6;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+      }
+      .main-wrapper {
+        margin-left: 0;
+        padding: 20px;
+      }
+      .app-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Table of Contents -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-badge">SAP SE16</span>
+      <span class="sidebar-title">Discovery Engine</span>
+    </div>
+
+    <div class="toc-heading">Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#quick-launch" class="active">1. Quick Launch</a></li>
+      <li><a href="#search-capabilities">2. Search Capabilities</a></li>
+      <li><a href="#search-table">└ 1. Search by Table Name</a></li>
+      <li><a href="#search-tcode">└ 2. Search by T-Code</a></li>
+      <li><a href="#search-field">└ 3. Search by Field Name</a></li>
+      <li><a href="#search-multifield">└ 4. Multi-Field (;) Search</a></li>
+      <li><a href="#search-natural">└ 5. Natural Language Search</a></li>
+      <li><a href="#ui-walkthrough">3. UI Features & Walkthrough</a></li>
+      <li><a href="#module-chips">└ Module Filter Chips</a></li>
+      <li><a href="#tab-fields">└ Tab 1: Fields Catalog</a></li>
+      <li><a href="#tab-tcodes">└ Tab 2: Associated T-Codes</a></li>
+      <li><a href="#tab-export">└ Tab 3: SE16 Export Helpers</a></li>
+      <li><a href="#shortcuts">4. Keyboard Shortcuts & Tips</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    
+    <header class="header-banner">
+      <h1>SAP SE16 Table Discovery Engine (ECC)</h1>
+      <p>Official User Guide &amp; Functional Feature Manual for SAP Functional Consultants, Analysts, and Data Professionals.</p>
+    </header>
+
+    <!-- 1. Quick Launch -->
+    <section id="quick-launch">
+      <h2>1. Quick Launch</h2>
+      <p>Welcome to the <strong>SAP SE16 Table Discovery Engine_ECC</strong>! This lightweight tool is built for high-speed offline table exploration without database setup or network latency.</p>
+      
+      <div class="feature-card" style="margin-top: 14px;">
+        <h4>📦 Standalone Executable</h4>
+        <ul>
+          <li><strong>File Location:</strong> <code>dist/SAP SE16 Table Discovery Engine_ECC.exe</code></li>
+          <li><strong>Prerequisites:</strong> <strong>None</strong>. No Python, SQLite, or administrative rights required.</li>
+          <li><strong>Launch:</strong> Simply double-click <code>SAP SE16 Table Discovery Engine_ECC.exe</code> to open.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Search Capabilities -->
+    <section id="search-capabilities">
+      <h2>2. Search Capabilities</h2>
+      <p>The search engine is lightning-fast (<strong>&lt;1 millisecond</strong>) and supports 5 versatile search modes from the top search bar:</p>
+
+      <!-- Realistic Top Search Bar Preview -->
+      <div class="app-window" style="margin-bottom: 20px;">
+        <div class="app-topbar">
+          <div class="app-brand">
+            <span class="app-badge">SAP SE16</span>
+            <span class="app-title-text">Table Discovery Engine_ECC</span>
+          </div>
+        </div>
+        <div class="app-search-section">
+          <div class="app-search-box">
+            <span>🔍</span>
+            <span class="app-search-input">Input table name, T-code, or multi-field description search (separated by ;) e.g. 'Vendor; material'</span>
+            <button class="app-btn-search">Search</button>
+            <button class="app-btn-clear">Clear (Esc)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Full-Width Search Mode Cards -->
+      <div class="vertical-stack">
+        
+        <!-- Mode 1 -->
+        <div class="feature-card" id="search-table">
+          <h4>1. Search by Table Name</h4>
+          <p>Type any technical table name to instantly pull up its full metadata and field structure.</p>
+          <p class="examples"><em>Examples:</em> <code>BKPF</code>, <code>BSEG</code>, <code>VBAK</code>, <code>VBAP</code>, <code>MARA</code>, <code>EKPO</code>, <code>KNA1</code>, <code>LFA1</code></p>
+        </div>
+
+        <!-- Mode 2 -->
+        <div class="feature-card" id="search-tcode">
+          <h4>2. Search by SAP Transaction Code (T-Code)</h4>
+          <p>Looking for the underlying database tables behind a specific SAP transaction? Type the T-code to see all tables associated with that transaction's package or module.</p>
+          <ul class="examples" style="margin-left: 20px; margin-top: 6px;">
+            <li><code>FB03</code> &rarr; Returns accounting document tables (<code>BKPF</code>, <code>BSEG</code>, <code>T030</code>, etc.)</li>
+            <li><code>VA03</code> &rarr; Returns sales order tables (<code>VBAK</code>, <code>VBAP</code>, <code>VBEP</code>, etc.)</li>
+            <li><code>ME23N</code> &rarr; Returns purchasing document tables (<code>EBAN</code>, <code>EKKO</code>, <code>EKPO</code>, etc.)</li>
+          </ul>
+        </div>
+
+        <!-- Mode 3 -->
+        <div class="feature-card" id="search-field">
+          <h4>3. Search by Technical Field Name</h4>
+          <p>Know the technical field name but not sure which tables contain it? Type the field name directly.</p>
+          <ul class="examples" style="margin-left: 20px; margin-top: 6px;">
+            <li><code>BSTNK</code> &rarr; Shows customer purchase order reference tables (<code>VBAK</code>, <code>QMEL</code>, etc.)</li>
+            <li><code>KOSTL</code> &rarr; Shows all tables containing Cost Centers (<code>CSKS</code>, <code>CSKB</code>, etc.)</li>
+            <li><code>HKONT</code> &rarr; Shows General Ledger account tables (<code>BSEG</code>, <code>BSIS</code>, etc.)</li>
+            <li><code>WERKS</code> &rarr; Shows all plant-level master/transaction tables.</li>
+          </ul>
+        </div>
+
+        <!-- Mode 4 -->
+        <div class="feature-card" id="search-multifield">
+          <h4>4. Multi-Field Relationship Search (Separated by Semicolon <code>;</code>)</h4>
+          <p>Need to find junction or bridge tables that link two or more business entities? Enter multiple field terms separated by a semicolon <code>;</code>.</p>
+          <ul class="examples" style="margin-left: 20px; margin-top: 6px;">
+            <li><code>vendor; material</code> &rarr; Finds relationship tables connecting Vendors and Materials (<code>EKPO</code>, <code>EINA</code>, <code>MSEG</code>, <code>EBAN</code>).</li>
+            <li><code>gl account; profit center</code> &rarr; Finds tables containing both G/L accounts and Profit Centers (<code>BKPF</code>, <code>BSEG</code>).</li>
+          </ul>
+        </div>
+
+        <!-- Mode 5 -->
+        <div class="feature-card" id="search-natural">
+          <h4>5. Natural Language &amp; Business Descriptions</h4>
+          <p>Describe what you are looking for in plain English:</p>
+          <p class="examples"><em>Examples:</em> <code>"account description"</code>, <code>"purchase order delivery date"</code>, <code>"material stock balance"</code>, <code>"billing document invoice customer"</code></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. UI Features & Walkthrough -->
+    <section id="ui-walkthrough">
+      <h2>3. User Interface Features &amp; Walkthrough</h2>
+      <p>Below is an interactive preview mirroring the dual-pane workspace of the <strong>SAP SE16 Table Discovery Engine</strong>. Click through the tabs on the right pane to explore the features:</p>
+
+      <!-- High-Fidelity Interactive Desktop App Mockup -->
+      <div class="app-window">
+        <!-- Top App Header -->
+        <div class="app-topbar">
+          <div class="app-brand">
+            <span class="app-badge">SAP SE16</span>
+            <span class="app-title-text">Table Discovery Engine_ECC</span>
+            <span class="app-subtitle-text">Instant Zero-Dependency SQLite FTS5 / BM25</span>
+          </div>
+        </div>
+
+        <!-- Split-Pane Workspace (Matching app_ui.py) -->
+        <div class="app-workspace">
+          
+          <!-- Left Pane: Matching Tables Treeview -->
+          <div class="app-left-pane">
+            <div class="app-pane-title">
+              <span>Matching Tables (3)</span>
+              <span>Module</span>
+            </div>
+            <ul class="app-table-list">
+              <li class="app-table-item header">
+                <span>Table</span>
+                <span>Mod</span>
+                <span>Table_Description</span>
+              </li>
+              <li class="app-table-item selected">
+                <span style="font-weight:700;">BKPF</span>
+                <span>FI</span>
+                <span style="color:#CBD5E1;">Accounting Document Header</span>
+              </li>
+              <li class="app-table-item">
+                <span style="font-weight:700;">BSEG</span>
+                <span>FI</span>
+                <span style="color:#94A3B8;">Accounting Document Segment</span>
+              </li>
+              <li class="app-table-item">
+                <span style="font-weight:700;">SKAT</span>
+                <span>FI</span>
+                <span style="color:#94A3B8;">G/L Account Master Record (Text Table)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Pane: Table Inspector & Tabs -->
+          <div class="app-right-pane">
+            <!-- Inspector Table Header -->
+            <div class="app-inspector-header">
+              <div class="app-inspector-title">
+                <span class="app-table-badge">BKPF</span>
+                <span class="app-table-desc">Accounting Document Header</span>
+              </div>
+              <div class="app-meta-pills">
+                MODULE: <span>FI</span> | PACKAGE: <span>FBAS</span> | TOTAL FIELDS: <span>115</span> | PRIMARY KEYS: <span>4</span>
+              </div>
+            </div>
+
+            <!-- Tab Switcher Navigation -->
+            <div class="app-tab-nav">
+              <button class="app-tab-btn active" onclick="switchMockupTab(event, 'tab-mock-fields')">Fields Catalog</button>
+              <button class="app-tab-btn" onclick="switchMockupTab(event, 'tab-mock-tcodes')">Associated T-Codes</button>
+              <button class="app-tab-btn" onclick="switchMockupTab(event, 'tab-mock-helpers')">SE16 &amp; Export Helpers</button>
+            </div>
+
+            <!-- Tab 1: Fields Catalog Panel -->
+            <div id="tab-mock-fields" class="app-tab-panel active">
+              <div class="app-field-filter-bar">
+                <span>🔍</span>
+                <span class="app-field-filter-input">Filter fields by name, description, or data element...</span>
+              </div>
+              <table class="app-schema-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Key</th>
+                    <th>Field_Name</th>
+                    <th>Field_Description</th>
+                    <th>Data_Element</th>
+                    <th>Type</th>
+                    <th>Len</th>
+                    <th>Check_Table</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td><span class="app-key-icon">🔑</span></td>
+                    <td style="color:#38BDF8; font-weight:700;">MANDT</td>
+                    <td>Client</td>
+                    <td>MANDT</td>
+                    <td>CLNT</td>
+                    <td>3</td>
+                    <td>T000</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td><span class="app-key-icon">🔑</span></td>
+                    <td style="color:#38BDF8; font-weight:700;">BUKRS</td>
+                    <td>Company Code</td>
+                    <td>BUKRS</td>
+                    <td>CHAR</td>
+                    <td>4</td>
+                    <td>T001</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td><span class="app-key-icon">🔑</span></td>
+                    <td style="color:#38BDF8; font-weight:700;">BELNR</td>
+                    <td>Accounting Document Number</td>
+                    <td>BELNR_D</td>
+                    <td>CHAR</td>
+                    <td>10</td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td><span class="app-key-icon">🔑</span></td>
+                    <td style="color:#38BDF8; font-weight:700;">GJAHR</td>
+                    <td>Fiscal Year</td>
+                    <td>GJAHR</td>
+                    <td>NUMC</td>
+                    <td>4</td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td></td>
+                    <td style="color:#F8FAFC; font-weight:600;">BLART</td>
+                    <td>Document Type</td>
+                    <td>BLART</td>
+                    <td>CHAR</td>
+                    <td>2</td>
+                    <td>T003</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td></td>
+                    <td style="color:#F8FAFC; font-weight:600;">BLDAT</td>
+                    <td>Document Date in Document</td>
+                    <td>BLDAT</td>
+                    <td>DATS</td>
+                    <td>8</td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td></td>
+                    <td style="color:#F8FAFC; font-weight:600;">BUDAT</td>
+                    <td>Posting Date in the Document</td>
+                    <td>BUDAT</td>
+                    <td>DATS</td>
+                    <td>8</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tab 2: Associated T-Codes Panel -->
+            <div id="tab-mock-tcodes" class="app-tab-panel">
+              <table class="app-schema-table">
+                <thead>
+                  <tr>
+                    <th>T-Code</th>
+                    <th>Description</th>
+                    <th>Package</th>
+                    <th>Program (PGMNA)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="color:#38BDF8; font-weight:700;">FB01</td>
+                    <td>Post Document</td>
+                    <td>FBAS</td>
+                    <td>SAPMF05A</td>
+                  </tr>
+                  <tr>
+                    <td style="color:#38BDF8; font-weight:700;">FB02</td>
+                    <td>Change Document</td>
+                    <td>FBAS</td>
+                    <td>SAPMF05A</td>
+                  </tr>
+                  <tr>
+                    <td style="color:#38BDF8; font-weight:700;">FB03</td>
+                    <td>Display Document</td>
+                    <td>FBAS</td>
+                    <td>SAPMF05A</td>
+                  </tr>
+                  <tr>
+                    <td style="color:#38BDF8; font-weight:700;">FB08</td>
+                    <td>Reverse Document</td>
+                    <td>FBAS</td>
+                    <td>SAPMF05A</td>
+                  </tr>
+                  <tr>
+                    <td style="color:#38BDF8; font-weight:700;">F-02</td>
+                    <td>Enter G/L Account Posting</td>
+                    <td>FBAS</td>
+                    <td>SAPMF05A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tab 3: SE16 & Export Helpers Panel -->
+            <div id="tab-mock-helpers" class="app-tab-panel">
+              <p style="font-size:12.5px; color:#94A3B8; margin-bottom:10px;">Click helper actions to format table fields for SAP SE16/SE16N and data warehouses:</p>
+              <div class="app-helpers-grid">
+                <button class="app-action-btn">📋 Copy Table Name (BKPF)</button>
+                <button class="app-action-btn">🔑 Copy Key Fields (MANDT, BUKRS...)</button>
+                <button class="app-action-btn">📝 Copy Fields (Comma-Separated)</button>
+                <button class="app-action-btn">📑 Copy Fields (Line-by-Line for SE16N)</button>
+                <button class="app-action-btn">📁 Export Field Catalog to CSV</button>
+                <button class="app-action-btn">💾 Copy SQL Query (SELECT ...)</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Chips -->
+      <div id="module-chips">
+        <h3>Module Filter Chips</h3>
+        <p>Click the module chips below the search bar to restrict search results to specific SAP functional areas:</p>
+        <div class="chip-container">
+          <span class="chip">FI (Financial)</span>
+          <span class="chip">CO (Controlling)</span>
+          <span class="chip">SD (Sales &amp; Dist.)</span>
+          <span class="chip">MM (Materials Mgmt)</span>
+          <span class="chip">PP (Production)</span>
+          <span class="chip">PM (Plant Maint.)</span>
+          <span class="chip">QM (Quality Mgmt)</span>
+          <span class="chip">PS (Project Systems)</span>
+          <span class="chip">WM (Warehouse)</span>
+          <span class="chip">HR (Human Resources)</span>
+          <span class="chip">BASIS (System Admin)</span>
+        </div>
+      </div>
+
+      <!-- Tab 1 -->
+      <div id="tab-fields" style="margin-top: 24px;">
+        <h3>Tab 1: Fields Catalog (Schema Inspector)</h3>
+        <p>When selecting a table in the left pane, the <strong>Fields Catalog</strong> tab renders the complete column dictionary:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Column Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Position (<code>#</code>)</strong></td>
+              <td>Field sequence number inside the SAP table.</td>
+            </tr>
+            <tr>
+              <td><strong>Key Indicator (<code>🔑</code>)</strong></td>
+              <td>Highlighted icon marking Primary Key fields.</td>
+            </tr>
+            <tr>
+              <td><strong>Field Name</strong></td>
+              <td>Technical ABAP field name (e.g., <code>BELNR</code>, <code>BUKRS</code>, <code>MATNR</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Field Description</strong></td>
+              <td>Standard SAP business description.</td>
+            </tr>
+            <tr>
+              <td><strong>Data Element</strong></td>
+              <td>Underlying SAP data dictionary element name.</td>
+            </tr>
+            <tr>
+              <td><strong>Type &amp; Length</strong></td>
+              <td>Data type and max length (e.g., <code>CHAR 10</code>, <code>NUMC 4</code>, <code>CURR 13.2</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Check Table</strong></td>
+              <td>Validation foreign-key table (e.g., <code>T001</code>, <code>TVAK</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>🔍 Filter Fields</strong></td>
+              <td>Live filter box at the top of the tab to quickly search fields inside the active table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2 -->
+      <div id="tab-tcodes" style="margin-top: 24px;">
+        <h3>Tab 2: Associated T-Codes</h3>
+        <p>Lists all SAP transaction codes linked to the active table through:</p>
+        <ul>
+          <li><strong>Package (<code>DEVCLASS</code>):</strong> Transactions developed in the same SAP ABAP package.</li>
+          <li><strong>Module Linkage:</strong> Related transactions in the same functional domain.</li>
+          <li><strong>Program (<code>PGMNA</code>):</strong> Underlying ABAP executable program.</li>
+        </ul>
+      </div>
+
+      <!-- Tab 3 -->
+      <div id="tab-export" style="margin-top: 24px;">
+        <h3>Tab 3: SE16 &amp; Export Helpers</h3>
+        <p>One-click clipboard and file export tools built for seamless SAP GUI SE16/SE16N operations:</p>
+        <div class="vertical-stack">
+          <div class="feature-card">
+            <h4>📋 Copy Table Name</h4>
+            <p>Copies the technical table name directly to your clipboard.</p>
+          </div>
+          <div class="feature-card">
+            <h4>🔑 Copy Key Fields</h4>
+            <p>Copies comma-separated primary keys (e.g. <code>MANDT, BUKRS, BELNR, GJAHR</code>).</p>
+          </div>
+          <div class="feature-card">
+            <h4>📝 Copy Fields (Comma-Separated)</h4>
+            <p>Copies all table fields for SQL SELECT queries or data warehouse pipelines.</p>
+          </div>
+          <div class="feature-card">
+            <h4>📑 Copy Fields (Line-by-Line)</h4>
+            <p>Formats fields one per line—<strong>ideal for pasting into SAP GUI SE16N multi-selection dialogs</strong>!</p>
+          </div>
+          <div class="feature-card">
+            <h4>📁 Export Field Catalog to CSV</h4>
+            <p>Exports the complete field dictionary (with keys, types, and descriptions) into a clean <code>.csv</code> spreadsheet.</p>
+          </div>
+          <div class="feature-card">
+            <h4>💾 Copy SQL Query</h4>
+            <p>Copies an ANSI SQL SELECT statement template ready for Snowflake, BigQuery, DBeaver, or PowerBI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Keyboard Shortcuts -->
+    <section id="shortcuts">
+      <h2>4. Keyboard Shortcuts &amp; Tips</h2>
+      <ul>
+        <li><strong><code>Esc</code> (Escape Key):</strong> Instantly resets the application to default clean mode (clears search query, unchecks module filters, and resets inspector).</li>
+        <li><strong>Draggable Splitter:</strong> Click and drag the vertical sash dividing the left and right panes to customize workspace dimensions.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    // Smooth scrolling for TOC links
+    document.querySelectorAll('.toc-list a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        document.querySelectorAll('.toc-list a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Interactive Tab Switcher in the App Mockup
+    function switchMockupTab(event, tabId) {
+      document.querySelectorAll('.app-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.app-tab-panel').forEach(panel => panel.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
